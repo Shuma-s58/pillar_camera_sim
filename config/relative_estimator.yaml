@@ -1,0 +1,7 @@
+relative_estimator:
+  ros__parameters:
+    initial_distance_m: 0.0  # 初期距離の実測値。0なら前後方向は割合のみ。
+    pillar_spacing_m: 0.66   # 柱の実際の中心間隔。0なら左右方向は割合のみ。
+    min_separation_px: 10.0
+    max_detection_age_sec: 60.0  # 撮影時刻からの最大許容経過時間
+    auto_reference: true

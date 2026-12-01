@@ -21,11 +21,15 @@ from std_msgs.msg import String
 
 def select_pillars(payload, width, height, min_height, min_ratio, max_boxes=2):
     """Return left-to-right validated bbox candidates from florence2_phrase JSON."""
+    if not isinstance(payload, dict):
+        raise ValueError('Florence JSON must be an object')
     regions = payload.get('regions', [])
     if not isinstance(regions, list):
         raise ValueError('Florence JSON regions must be a list')
     found = []
     for entry in regions:
+        if not isinstance(entry, dict):
+            continue
         raw = entry.get('bbox')
         if not isinstance(raw, (list, tuple)) or len(raw) != 4:
             continue
@@ -173,6 +177,10 @@ class Detector(Node):
                 cv2.line(overlay, (mx,0), (mx,height-1), (255,100,0), 2)
                 label = 'range=%.2fm offset=%+.1fpx' % (
                     estimate['range_m'], estimate['offset_px'])
+            elif len(boxes) == 2:
+                mx = int((boxes[0]['center_x'] + boxes[1]['center_x']) / 2)
+                cv2.line(overlay, (mx,0), (mx,height-1), (255,100,0), 2)
+                label = 'Two pillars detected; see relative_estimate'
             else:
                 label = 'Two pillars not detected'
             cv2.putText(overlay, label, (10, max(20, height-18)),
@@ -192,6 +200,12 @@ class Detector(Node):
             self.pub_estimate.publish(String(data=json.dumps(estimate)))
         except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
             self.get_logger().error('Florence-2 inference failed: %s' % exc)
+            # Also invalidate consumers of the detection topic on inference failure.
+            self.pub_boxes.publish(String(data=json.dumps({
+                'boxes': [], 'image_width': width, 'image_height': height,
+                'stamp_sec': header.stamp.sec, 'stamp_nanosec': header.stamp.nanosec,
+                'error': str(exc),
+            }, ensure_ascii=False)))
             self.pub_estimate.publish(String(data=json.dumps({
                 'valid': False, 'range_m': None, 'offset_px': None,
                 'offset_m': None, 'error': str(exc),

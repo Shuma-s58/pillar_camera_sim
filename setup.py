@@ -23,5 +23,7 @@ setup(
         'simulation_node = pillar_camera_sim.simulation_node:main',
         'keyboard_teleop = pillar_camera_sim.keyboard_teleop:main',
         'florence2_detector = pillar_camera_sim.florence2_detector:main',
+        'real_camera_node = pillar_camera_sim.real_camera_node:main',
+        'relative_estimator = pillar_camera_sim.relative_estimator:main',
     ]},
 )

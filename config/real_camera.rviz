@@ -1,0 +1,35 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Live camera
+      Topic:
+        Value: /camera/image_raw
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 10
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Florence-2 annotated camera
+      Topic:
+        Value: /florence2/image_annotated
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 10
+      Normalize Range: true
+      Min Value: 0
+      Max Value: 1
+  Global Options:
+    Background Color: 36; 41; 48
+    Fixed Frame: camera_optical_frame
+    Frame Rate: 30
+  Name: root
+Window Geometry:
+  Height: 800
+  Width: 1200

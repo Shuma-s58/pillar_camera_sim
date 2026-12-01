@@ -1,0 +1,12 @@
+real_camera_node:
+  ros__parameters:
+    device: /dev/video0
+    width: 800
+    height: 600
+    fps: 15.0
+    # 0.0 means uncalibrated. Relative estimation does not use fx/fy.
+    fx: 0.0
+    fy: 0.0
+    cx: -1.0   # -1 -> use image width / 2
+    cy: -1.0   # -1 -> use image height / 2
+    frame_id: camera_optical_frame
